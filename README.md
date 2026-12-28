@@ -12,9 +12,3 @@
     </picture>
   </a>
 </p>
-
-<p>
-  <a href="https://gtodyssey.com/">官方网站</a> /
-  <a href="https://gtodyssey.com/zh-hans/start/">开始游玩</a> /
-  <a href="https://github.com/GregTech-Odyssey/GregTech-Odyssey/releases">版本下载</a>
-</p>
