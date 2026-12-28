@@ -47,7 +47,7 @@ function formatNumber(n) {
   return Number(n).toLocaleString('en-US');
 }
 
-function renderCard({ themeName, imageDataUri, stars, forks, version }) {
+function renderRepoCard({ themeName, imageDataUri, stars, forks, version }) {
   const t = THEMES[themeName];
   const starsText = formatNumber(stars);
   const forksText = formatNumber(forks);
@@ -132,6 +132,97 @@ function renderCard({ themeName, imageDataUri, stars, forks, version }) {
 `;
 }
 
+function renderSiteCard({ themeName, logoDataUri }) {
+  const t = THEMES[themeName];
+  const pillText = '官方网站';
+  const pillWidth = 72;
+  const pillX = 808 - pillWidth;
+  const pillCenterX = pillX + pillWidth / 2;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="832" height="172" viewBox="0 0 832 172" role="img" aria-label="GregTech Odyssey Official Website Card">
+  <defs>
+    <clipPath id="site-card-inner">
+      <rect x="1" y="1" width="830" height="170" rx="9.5" ry="9.5"/>
+    </clipPath>
+    <clipPath id="site-logo-pane">
+      <rect x="1" y="1" width="275" height="170"/>
+    </clipPath>
+    <linearGradient id="space-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="nebula-glow" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="bp-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#94a3b8" stroke-width="0.6" stroke-opacity="0.08"/>
+    </pattern>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="831" height="171" rx="10" ry="10" fill="${t.bg}" stroke="${t.border}" stroke-width="1"/>
+
+  <g clip-path="url(#site-card-inner)">
+    <g clip-path="url(#site-logo-pane)">
+      <rect x="1" y="1" width="275" height="170" fill="url(#space-bg)"/>
+      <rect x="1" y="1" width="275" height="170" fill="url(#bp-grid)"/>
+      <rect x="1" y="1" width="275" height="170" fill="url(#nebula-glow)"/>
+      <circle cx="138.5" cy="86" r="68" fill="none" stroke="#94a3b8" stroke-width="0.75" stroke-opacity="0.14"/>
+      <circle cx="138.5" cy="86" r="102" fill="none" stroke="#94a3b8" stroke-width="0.75" stroke-opacity="0.08"/>
+      <path d="M 15 24 L 15 15 L 24 15 M 262 24 L 262 15 L 253 15 M 15 148 L 15 157 L 24 157 M 262 148 L 262 157 L 253 157" fill="none" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.28"/>
+      <image href="${logoDataUri}" x="24.5" y="48" width="228" height="76" preserveAspectRatio="xMidYMid meet"/>
+    </g>
+    <line x1="276" y1="1" x2="276" y2="171" stroke="${t.divider}" stroke-width="1"/>
+  </g>
+
+  <!-- Site Header -->
+  <g transform="translate(300, 27)">
+    <path fill="${t.icon}" d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM5.78 8.75a9.64 9.64 0 0 0 1.363 4.177c.255.426.542.832.857 1.215.245-.296.551-.705.857-1.215A9.64 9.64 0 0 0 10.22 8.75Zm4.44-1.5a9.64 9.64 0 0 0-1.363-4.177c-.307-.51-.612-.919-.857-1.215a9.927 9.927 0 0 0-.857 1.215A9.64 9.64 0 0 0 5.78 7.25Zm-5.944 1.5H1.543a6.507 6.507 0 0 0 4.666 5.5c-.123-.181-.24-.365-.352-.552-.715-1.192-1.437-2.874-1.581-4.948Zm-2.733-1.5h2.733c.144-2.074.866-3.756 1.58-4.948.12-.197.237-.381.353-.552a6.507 6.507 0 0 0-4.666 5.5Zm10.181 1.5c-.144 2.074-.866 3.756-1.58 4.948-.12.197-.237.381-.353.552a6.507 6.507 0 0 0 4.666-5.5Zm2.733-1.5a6.507 6.507 0 0 0-4.666-5.5c.123.181.24.365.353.552.714 1.192 1.436 2.874 1.58 4.948Z"/>
+  </g>
+  <text x="323" y="39" class="mono" font-size="14" font-weight="600" fill="${t.accent}">gtodyssey.com</text>
+
+  <!-- Site Pill -->
+  <rect x="${pillX}" y="23" width="${pillWidth}" height="22" rx="11" ry="11" fill="${t.pillBg}" stroke="${t.pillBorder}" stroke-width="1"/>
+  <text x="${pillCenterX}" y="37.5" class="sans" font-size="11.5" fill="${t.pillFg}" text-anchor="middle">${pillText}</text>
+
+  <!-- Title & Description -->
+  <text x="300" y="75" class="sans" font-size="16.5" font-weight="600" fill="${t.fg}">GregTech Odyssey 官方网站</text>
+  <text x="300" y="101" class="sans" font-size="13.5" font-weight="400" fill="${t.muted}">提供整合包在线图鉴与配方查询、新手入门指南、文档及版本更新日志。</text>
+
+  <!-- Bottom Divider -->
+  <line x1="300" y1="123" x2="808" y2="123" stroke="${t.subtleDivider}" stroke-width="1"/>
+
+  <!-- Feature 1: Compendium -->
+  <g transform="translate(300, 138) scale(0.875)">
+    <path fill="${t.icon}" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/>
+  </g>
+  <text x="319" y="149.5" class="sans" font-size="12.5" fill="${t.muted}">在线图鉴与攻略</text>
+
+  <!-- Feature 2: Docs & Changelogs -->
+  <g transform="translate(428, 138) scale(0.875)">
+    <path fill="${t.icon}" d="M1.75 1h8.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 10.25 10H7.061l-2.574 2.573A1.458 1.458 0 0 1 2 11.543V10h-.25A1.75 1.75 0 0 1 0 8.25v-5.5C0 1.784.784 1 1.75 1ZM1.5 2.75v5.5c0 .138.112.25.25.25h1a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h3.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25Zm13 2a.25.25 0 0 0-.25-.25h-.5a.75.75 0 0 1 0-1.5h.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 14.25 12H14v1.543a1.458 1.458 0 0 1-2.487 1.03L9.22 12.28a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215l2.22 2.22v-2.19a.75.75 0 0 1 .75-.75h1a.25.25 0 0 0 .25-.25Z"/>
+  </g>
+  <text x="447" y="149.5" class="sans" font-size="12.5" fill="${t.muted}">社区与更新日志</text>
+
+  <!-- Feature 3: Traffic -->
+  <g transform="translate(556, 138) scale(0.875)">
+    <path fill="${t.icon}" d="M6 2a.75.75 0 0 1 .696.471L10 10.731l1.304-3.26A.75.75 0 0 1 12 7h3.25a.75.75 0 0 1 0 1.5h-2.742l-1.812 4.528a.751.751 0 0 1-1.392 0L6 4.77 4.696 8.03A.75.75 0 0 1 4 8.5H.75a.75.75 0 0 1 0-1.5h2.742l1.812-4.529A.751.751 0 0 1 6 2Z"/>
+  </g>
+  <text x="575" y="149.5" class="sans" font-size="12.5">
+    <tspan fill="${t.muted}" font-weight="400">日均 </tspan><tspan fill="${t.fg}" font-weight="600">2,000</tspan><tspan fill="${t.muted}" font-weight="400"> PV</tspan>
+  </text>
+
+  <!-- Action Cue -->
+  <text x="808" y="149.5" class="sans" font-size="12.5" fill="${t.accent}" text-anchor="end">访问官网 ↗</text>
+</svg>
+`;
+}
+
 async function fetchStats() {
   if (process.env.STATIC_STATS) {
     return JSON.parse(process.env.STATIC_STATS);
@@ -169,19 +260,35 @@ async function main() {
   const rootDir = process.env.OUT_DIR || process.cwd();
   const assetsDir = path.join(rootDir, 'assets');
   const heroPath = path.join(assetsDir, 'hero-crop.jpg');
-  const imageDataUri = `data:image/jpeg;base64,${fs.readFileSync(heroPath).toString('base64')}`;
+  const logoPath = path.join(assetsDir, 'gto-logo.png');
 
+  const imageDataUri = `data:image/jpeg;base64,${fs.readFileSync(heroPath).toString('base64')}`;
   const stats = await fetchStats();
   fs.writeFileSync(
     path.join(assetsDir, 'gto-card-light.svg'),
-    renderCard({ themeName: 'light', imageDataUri, ...stats }),
+    renderRepoCard({ themeName: 'light', imageDataUri, ...stats }),
     'utf8'
   );
   fs.writeFileSync(
     path.join(assetsDir, 'gto-card-dark.svg'),
-    renderCard({ themeName: 'dark', imageDataUri, ...stats }),
+    renderRepoCard({ themeName: 'dark', imageDataUri, ...stats }),
     'utf8'
   );
+
+  if (fs.existsSync(logoPath)) {
+    const logoDataUri = `data:image/png;base64,${fs.readFileSync(logoPath).toString('base64')}`;
+    fs.writeFileSync(
+      path.join(assetsDir, 'gto-site-light.svg'),
+      renderSiteCard({ themeName: 'light', logoDataUri }),
+      'utf8'
+    );
+    fs.writeFileSync(
+      path.join(assetsDir, 'gto-site-dark.svg'),
+      renderSiteCard({ themeName: 'dark', logoDataUri }),
+      'utf8'
+    );
+  }
+
   console.log('Updated cards:', stats);
 }
 
